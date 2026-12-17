@@ -18,9 +18,6 @@ import api from "~/lib/api"
 export default function AccountPage() {
 
   const { token, user, logout } = useContext(AuthContext)
-  if (!token) {
-    return <Navigate to="/" />
-  }
 
   const { isLoading, isError, data, refetch } = useQuery({
     queryKey: ["account", token, user],
@@ -38,6 +35,10 @@ export default function AccountPage() {
     retry: 2,
     enabled: !!user && !!token && (user === "seller" || user === "partner"),
   })
+
+  if (!token) {
+    return <Navigate to="/" />
+  }
 
   if (isError) {
     return (

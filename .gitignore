@@ -5,6 +5,8 @@ __pycache__/
 postgres_data/
 redis_data/
 sqlite.db
+*.db
+dump.rdb
 server.log
 file.log
 .DS_Store

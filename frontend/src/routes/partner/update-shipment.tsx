@@ -16,17 +16,7 @@ export default function UpdateShipmentPage() {
 
   // Get Authentication State
   const { token, user } = useContext(AuthContext)
-  // Check login state
-  if (!token) {
-    return <Navigate to="/" />
-  }
-  // Check for delivery partner
-  if (user !== "partner") {
-    return <Navigate to="/dashboard" />
-  }
-
   const [params] = useSearchParams()
-
   const [id, setId] = useState<string | null>(params.get("id"))
 
   const { data } = useQuery({
@@ -36,8 +26,17 @@ export default function UpdateShipmentPage() {
       const response = await api.shipment.getShipment({ id })
       return response.data
     },
-    enabled: !!id,
+    enabled: !!id && !!token && user === "partner",
   })
+
+  // Check login state
+  if (!token) {
+    return <Navigate to="/" />
+  }
+  // Check for delivery partner
+  if (user !== "partner") {
+    return <Navigate to="/dashboard" />
+  }
 
   return (
     <SidebarProvider

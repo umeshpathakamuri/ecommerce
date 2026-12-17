@@ -93,38 +93,51 @@ class OTPTooManyAttempts(FastShipError):
 
 
 
-def _get_handler(status: int, detail: str):
-    # Define
+def _get_handler(status_code: int, default_detail: str):
     def handler(request: Request, exception: Exception) -> Response:
-        # Raise HTTPException with given status and detail
-        # can return JSONResponse as well
-        raise HTTPException(
-            status_code=status,
-            detail=detail,
+        message = getattr(exception, "detail", None) or str(exception) or default_detail
+        return JSONResponse(
+            status_code=status_code,
+            content={"detail": message},
         )
-    # Return ExceptionHandler required with given
-    # status and detail for HTTPExcetion above
     return handler
 
 
 def add_exception_handlers(app: FastAPI):
-    # Get all subclass of 👇, our custom exceptions
+    # Get all subclasses of our custom exceptions
     exception_classes = FastShipError.__subclasses__()
 
     for exception_class in exception_classes:
-        # Add exception handler
         app.add_exception_handler(
-            # Custom exception class
             exception_class,
-            # Get handler function
             _get_handler(
-                status=exception_class.status,
-                detail=exception_class.__doc__,
+                status_code=exception_class.status,
+                default_detail=exception_class.__doc__ or "Operation failed",
             ),
         )
 
+    try:
+        from sqlalchemy.exc import DBAPIError
+
+        @app.exception_handler(DBAPIError)
+        def db_error_handler(request: Request, exc: DBAPIError):
+            err_msg = str(exc)
+            if "tenant" in err_msg or "ENOTFOUND" in err_msg or "not found" in err_msg:
+                detail = "Database is paused or unreachable. Please unpause the project in your Supabase dashboard."
+            else:
+                detail = "Database connection error. Please try again shortly."
+            return JSONResponse(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                content={"detail": detail},
+                headers={
+                    "X-Error": str(getattr(exc, "orig", exc)),
+                },
+            )
+    except ImportError:
+        pass
+
     @app.exception_handler(status.HTTP_500_INTERNAL_SERVER_ERROR)
-    def internal_server_error_handler(request, exception):
+    def internal_server_error_handler(request: Request, exception: Exception):
         return JSONResponse(
             content={"detail": "Something went wrong..."},
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -132,4 +145,5 @@ def add_exception_handlers(app: FastAPI):
                 "X-Error": f"{exception}",
             }
         )
+
     

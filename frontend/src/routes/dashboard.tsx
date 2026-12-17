@@ -33,10 +33,6 @@ export default function DashboardPage() {
   const [page, setPage] = useState(1)
   const limit = 12
 
-  if (!token) {
-    return <Navigate to="/" />
-  }
-
   const { isFetching, isError, data, refetch } = useQuery({
     queryKey: ["shipments", user, token, search, statusFilter, page],
     queryFn: async () => {
@@ -79,6 +75,10 @@ export default function DashboardPage() {
     retry: 2,
     enabled: !!user && !!token && (user === "seller" || user === "partner"),
   })
+
+  if (!token) {
+    return <Navigate to="/" />
+  }
 
   if (isError) {
     return (

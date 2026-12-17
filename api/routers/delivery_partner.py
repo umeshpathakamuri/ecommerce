@@ -113,10 +113,11 @@ async def login_delivery_partner(
     request_form: Annotated[OAuth2PasswordRequestForm, Depends()],
     service: DeliveryPartnerServiceDep,
 ):
-    token = await service.token(request_form.username,request_form.password)
+    token = await service.token(request_form.username, request_form.password)
     return {
-        "access_token":token,
-        "type":"jwt",
+        "access_token": token,
+        "token_type": "bearer",
+        "type": "jwt",
     }
     
     

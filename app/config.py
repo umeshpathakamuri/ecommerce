@@ -30,10 +30,6 @@ class DatabaseSettings(BaseSettings):
     # Use "sqlite" to fallback to SQLite when PostgreSQL isn't available
     DATABASE_URL: str | None = None
     
-    REDIS_HOST: str = "localhost"
-    REDIS_PORT: int = 5379
-    
-
     model_config = _base_config
 
     @property
@@ -59,9 +55,7 @@ class DatabaseSettings(BaseSettings):
     @property
     def POSTGRES_URL(self):
         return f"postgresql+asyncpg://{self.POSTGRES_USER}"
-    
-    def REDIS_URL(self,db):
-        return f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}/{db}"
+
 
 
 class SecuritySettings(BaseSettings):

@@ -1,6 +1,7 @@
 import { Package } from "lucide-react"
 import * as React from "react"
 import { useContext } from "react"
+import { Link } from "react-router"
 
 import {
   Sidebar,
@@ -34,7 +35,7 @@ export function AppSidebar({ currentRoute, ...props }: { currentRoute: string } 
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="hover:bg-[#FFEFE8]/60 transition-colors rounded-2xl">
-              <a href="/dashboard" className="flex items-center gap-3">
+              <Link to="/dashboard" className="flex items-center gap-3">
                 <div className="flex aspect-square size-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF6B4A] to-[#FF8F73] text-white shadow-md shadow-[#FF6B4A]/20">
                   <Package className="size-5" />
                 </div>
@@ -42,7 +43,7 @@ export function AppSidebar({ currentRoute, ...props }: { currentRoute: string } 
                   <span className="font-bold text-slate-800 text-base">FastShip</span>
                   <span className="text-xs font-medium text-[#FF6B4A] tracking-wider uppercase">Delivery Network</span>
                 </div>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -63,9 +64,9 @@ export function AppSidebar({ currentRoute, ...props }: { currentRoute: string } 
                         : "text-slate-600 hover:bg-[#FFEFE8] hover:text-[#FF6B4A]"
                     }`}
                   >
-                    <a href={item.url}>
+                    <Link to={item.url}>
                       {item.title}
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )
@@ -82,9 +83,9 @@ export function AppSidebar({ currentRoute, ...props }: { currentRoute: string } 
                         : "text-slate-600 hover:bg-[#FFEFE8] hover:text-[#FF6B4A]"
                     }`}
                   >
-                    <a href="/submit-shipment">
+                    <Link to="/submit-shipment">
                       Submit Shipment
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )
@@ -101,9 +102,9 @@ export function AppSidebar({ currentRoute, ...props }: { currentRoute: string } 
                         : "text-slate-600 hover:bg-[#FFEFE8] hover:text-[#FF6B4A]"
                     }`}
                   >
-                    <a href="/update-shipment">
+                    <Link to="/update-shipment">
                       Update Shipment
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )

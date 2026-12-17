@@ -1,3 +1,4 @@
+import { cn } from "~/lib/utils"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
 import api from "~/lib/api"
@@ -67,7 +68,7 @@ export function SubmitShipmentForm({
           <p className="text-sm text-slate-500 mt-1">Enter parcel details for automated courier allocation and customer tracking.</p>
         </div>
 
-        <form {...props} action={submitShipment} className="flex flex-col gap-6">
+        <form {...props} action={submitShipment} className={cn("flex flex-col gap-6", className)}>
           <div className="grid gap-2">
             <Label htmlFor="content" className="text-xs font-bold uppercase tracking-wider text-slate-500">Parcel Contents</Label>
             <Input

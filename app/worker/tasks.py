@@ -26,9 +26,8 @@ send_message = async_to_sync(fast_mail.send_message)
 
 app = Celery(
     "api_tasks",
-    broker=db_settings.REDIS_URL(9),
-    backend=db_settings.REDIS_URL(9),
-    broker_connection_retry_on_startup=True
+    broker="memory://",
+    backend="cache+memory://",
 )
 logger = logging.getLogger(__name__)
 

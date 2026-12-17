@@ -170,7 +170,7 @@ class UserService(BaseService):
                     template_name="mail_password_reset.html",
                 )
         except Exception:
-            pass  # Silently skip if Celery/Redis is unavailable
+            pass  # Silently skip if email dispatch fails
         
     async def reset_password(self, token: str, password: str)->bool:
         token_data = decode_url_safe_token(

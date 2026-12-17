@@ -127,4 +127,4 @@ class ShipmentEventService(BaseService):
                     template_name=template_name,
                 )
         except Exception:
-            pass  # Celery/Redis unavailable on Vercel
+            pass  # Silently skip if email dispatch fails

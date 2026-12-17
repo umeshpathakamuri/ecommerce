@@ -5,7 +5,6 @@ services:
       - .env
     environment:
       POSTGRES_SERVER: ${POSTGRES_SERVER:-db}
-      REDIS_HOST: ${REDIS_HOST:-redis}
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:strong@db:5432/fastship}
     expose:
       - 8000
@@ -14,8 +13,6 @@ services:
       - "8000:8000"
     depends_on:
       - db
-      - redis
-      - celery
 
   db:
     image: postgres:15-alpine
@@ -28,17 +25,3 @@ services:
     volumes:
       - ./postgres_data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7
-    command: redis-server --appendonly yes
-    volumes:
-      - ./redis_data:/data
-
-  celery:
-    build: .
-    env_file:
-      - .env
-    command: ["celery", "-A", "app.worker.tasks", "worker", "--loglevel=info"]
-    environment:
-      REDIS_HOST: ${REDIS_HOST:-redis}
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:strong@db:5432/fastship}
